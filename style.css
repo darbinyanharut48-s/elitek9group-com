@@ -4257,6 +4257,65 @@ a[href^="tel:"] {
     }
 }
 
+/* --- Homepage Trust Bar --- */
+.trust-bar {
+    background: #fff;
+    border-top: 4px solid var(--primary-orange);
+    padding: 30px 0 22px;
+}
+
+.trust-bar-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    list-style: none;
+    text-align: center;
+}
+
+.trust-bar-list li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: var(--dark-gray);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.trust-bar-list i {
+    font-size: 1.7rem;
+    color: var(--primary-orange);
+}
+
+.trust-bar-list a {
+    color: var(--primary-orange);
+    text-decoration: underline;
+}
+
+.trust-bar-languages {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #eee;
+    text-align: center;
+    color: var(--text-light);
+}
+
+.trust-bar-languages i {
+    color: var(--primary-orange);
+    margin-right: 6px;
+}
+
+@media (max-width: 768px) {
+    .trust-bar-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px 14px;
+    }
+
+    .trust-bar-list li {
+        font-size: 0.95rem;
+    }
+}
+
 /* --- Integrated Quote Section --- */
 .quote-section {
     background-color: var(--dark-gray);
