@@ -3997,6 +3997,21 @@ a[href^="tel:"] {
         font-size: 0.95rem !important;
     }
 
+    .mobile-menu-footer .social-icons-nav {
+        display: flex;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .mobile-menu-footer .social-icons-nav a,
+    .mobile-menu-footer .social-icons-nav a:hover {
+        width: 44px;
+        height: 44px;
+        justify-content: center;
+        font-size: 1.2rem;
+        color: white;
+    }
+
     .navbar-right {
         display: none;
     }
