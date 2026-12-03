@@ -3727,6 +3727,47 @@ body {
     margin-left: 3px;
 }
 
+/* Services submenu */
+.nav-dropdown {
+    list-style: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    z-index: 1000;
+    min-width: 230px;
+    margin: 12px 0 0;
+    padding: 6px 0;
+    background: rgba(0, 0, 0, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+/* Invisible bridge so the submenu stays open while the pointer moves down to it */
+.nav-dropdown::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 0;
+    right: 0;
+    height: 14px;
+}
+
+.nav-links-new li:hover > .nav-dropdown,
+.nav-links-new li:focus-within > .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+.nav-links-new .nav-dropdown a {
+    padding: 10px 18px;
+}
+
 /* Right Section */
 .navbar-right {
     display: flex;
@@ -3966,10 +4007,37 @@ a[href^="tel:"] {
         gap: 20px;
         transition: right 0.3s ease;
         z-index: 999;
+        overflow-y: auto;
     }
 
     .nav-links-new.active {
         right: 0;
+    }
+
+    /* Services submenu is always open under its item on phones */
+    .nav-dropdown,
+    .nav-links-new li:hover > .nav-dropdown,
+    .nav-links-new li:focus-within > .nav-dropdown {
+        position: static;
+        min-width: 0;
+        margin: 12px 0 0;
+        padding: 0 0 0 14px;
+        background: transparent;
+        border: 0;
+        border-left: 2px solid var(--primary-orange);
+        border-radius: 0;
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    .nav-dropdown::before {
+        display: none;
+    }
+
+    .nav-links-new .nav-dropdown a {
+        padding: 0;
     }
 
     /* Mobile Menu Items Wrapper */
@@ -5706,5 +5774,199 @@ a[href^="tel:"] {
     .tab-btn.active {
         border-color: var(--primary-orange);
         background: rgba(255, 107, 0, 0.08);
+    }
+}
+
+/* --- Two-Week Tune-Up Stay page --- */
+.tune-up-page .page-header {
+    margin-bottom: 0;
+}
+
+.tune-up-tagline {
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.tune-up-narrow {
+    max-width: 860px;
+}
+
+.tune-up-intro {
+    padding: 50px 0 60px;
+}
+
+.tune-up-intro p,
+.tune-up-cta p {
+    margin-bottom: 18px;
+}
+
+.tune-up-exclusive {
+    font-weight: 600;
+}
+
+.btn-book {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.tune-up-signs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 20px;
+}
+
+.tune-up-page .grid-2 p {
+    margin-bottom: 14px;
+}
+
+.tune-up-page .grid-2 p a {
+    color: var(--primary-orange);
+    text-decoration: underline;
+}
+
+.tune-up-photo img {
+    display: block;
+    width: 100%;
+    max-width: 460px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.tune-up-pricing h2,
+.tune-up-how h2,
+.tune-up-why h2,
+.tune-up-faq-title,
+.tune-up-cta h2 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.tune-up-pricing .service-grid {
+    max-width: 920px;
+    margin: 0 auto;
+}
+
+.tune-up-discount {
+    text-align: center;
+    margin-top: 35px;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.tune-up-discount a {
+    color: var(--primary-orange);
+    text-decoration: underline;
+}
+
+.tune-up-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.tune-up-step {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    padding: 35px 28px;
+    text-align: center;
+}
+
+.tune-up-step h3 {
+    margin-bottom: 12px;
+}
+
+.tune-up-step-number {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--primary-orange);
+}
+
+.tune-up-why .check-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 30px;
+    max-width: 760px;
+    margin: 0 auto 25px;
+    text-align: left;
+}
+
+.tune-up-why .check-list i {
+    color: var(--primary-orange) !important;
+}
+
+.tune-up-languages {
+    font-weight: 600;
+}
+
+/* Links to the tune-up page from other pages */
+.tune-up-banner {
+    background: var(--dark-gray);
+    color: #fff;
+    padding: 60px 0;
+    text-align: center;
+}
+
+.tune-up-banner h2,
+.tune-up-banner p {
+    color: #fff;
+}
+
+.tune-up-banner p {
+    max-width: 760px;
+    margin: 0 auto 25px;
+}
+
+.service-card.tune-up-card {
+    grid-column: 1 / -1;
+}
+
+.service-card.tune-up-card .btn-primary {
+    align-self: center;
+}
+
+.profile-handover {
+    margin: 16px 0 0;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+.profile-handover a {
+    display: block;
+    margin-top: 4px;
+    color: var(--primary-orange);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+
+    .tune-up-steps,
+    .tune-up-signs,
+    .tune-up-why .check-list {
+        grid-template-columns: 1fr;
+    }
+
+    .tune-up-why .check-list {
+        max-width: 380px;
+    }
+
+    .tune-up-page .page-header .tune-up-tagline {
+        margin-top: 8px;
+        font-size: 1rem;
+    }
+
+    .tune-up-intro {
+        padding: 30px 0 45px;
+    }
+
+    .tune-up-intro .lead {
+        font-size: 1.1rem;
     }
 }

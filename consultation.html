@@ -18,7 +18,7 @@
     <title>Free Behavior Consultation | Elite K9 Group</title>
     <meta name="description"
         content="Request a free behavior consultation for your dog. Tell us about your dog and we will contact you to help you take the next step.">
-    <link rel="stylesheet" href="style.css?v=20261203b">
+    <link rel="stylesheet" href="style.css?v=20261203c">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <link rel="canonical" href="https://elitek9group.com/consultation" />
@@ -190,7 +190,10 @@
                     <a href="protection-dog-training-los-angeles">Training</a>
                 </li>
                 <li class="has-dropdown">
-                    <a href="protection-dog-services">Services</a>
+                    <a href="protection-dog-services">Services <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
+                    <ul class="nav-dropdown">
+                        <li><a href="two-week-dog-training-tune-up">Two-Week Tune-Up Stay</a></li>
+                    </ul>
                 </li>
                 <li class="has-dropdown">
                     <a href="protection-dogs-for-sale">Dogs For Sale</a>
@@ -315,6 +318,8 @@
                                     <option value="puppy-development">Puppy Development</option>
                                     <option value="personal-protection">Personal Protection</option>
                                     <option value="board-and-train">Board & Train</option>
+                                    <option value="two-week-tune-up">Two-Week Tune-Up Stay</option>
+                                    <option value="two-week-protection-tune-up">Two-Week Protection Tune-Up Stay</option>
                                 </select>
                             </div>
                             <div class="form-group">
@@ -544,6 +549,14 @@
 
         const consultationForm = document.getElementById("consultation-form");
         const consultationFormStatus = document.getElementById("consultation-form-status");
+
+        // "Book a Tune-Up" buttons pass ?service=... so the right option is already chosen
+        const requestedService = new URLSearchParams(window.location.search).get("service");
+        const serviceSelect = document.getElementById("service");
+
+        if (serviceSelect && [...serviceSelect.options].some((option) => option.value && option.value === requestedService)) {
+            serviceSelect.value = requestedService;
+        }
 
         if (consultationForm) {
             consultationForm.addEventListener("submit", async (event) => {

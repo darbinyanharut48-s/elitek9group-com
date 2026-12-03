@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const extensionlessPages = new Set([
             'available-dogs',
             'protection-dogs-for-sale',
+            'two-week-dog-training-tune-up',
             'blog',
             'elitk9-blog-los-angeles',
             'elitek9-blog-los-angeles',
