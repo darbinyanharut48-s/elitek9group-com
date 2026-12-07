@@ -1,0 +1,61 @@
+.referral-page .page-header { margin-bottom: 0 !important; }
+.referral-page .page-header p { max-width: 700px; margin: 12px auto 0; }
+.referral-intro { padding: 48px 0 0; background: var(--bg-light); }
+.referral-benefits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 960px; margin: 0 auto; }
+.referral-benefit { background: #fff; border: 1px solid #f0e6df; border-radius: 24px; padding: 30px 32px; }
+.referral-benefit-label { color: var(--text-light); font-size: .9rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+.referral-benefit h2 { color: var(--dark-gray); font-size: 1.35rem; line-height: 1.3; margin: 8px 0 12px; }
+.referral-amount { display: block; color: var(--primary-orange); font-size: clamp(2.8rem, 5vw, 4rem); letter-spacing: -.04em; line-height: 1.15; margin-bottom: 4px; }
+.referral-benefit p:last-child { color: var(--text-light); line-height: 1.6; margin: 0; }
+.referral-page .referral-section { padding: 40px 0 64px; background: var(--bg-light); }
+.referral-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr); gap: 32px; align-items: start; }
+.referral-form-card { background: #fff; border-radius: 28px; padding: 36px; box-shadow: 0 15px 45px rgba(0,0,0,.04); }
+.referral-form-card h2 { font-size: 1.9rem; line-height: 1.25; margin-bottom: 12px; }
+.referral-form-intro { color: var(--text-light); margin-bottom: 26px; line-height: 1.65; }
+.referral-form-card .form-row { margin-bottom: 0; gap: 20px; }
+.referral-form-card .form-group { margin-bottom: 20px; }
+.referral-client-status { border: 0; padding: 0; margin: 0 0 24px; min-width: 0; }
+.referral-client-status legend { font-size: .95rem; font-weight: 600; margin-bottom: 12px; }
+.referral-options { display: flex; gap: 12px; }
+.referral-option { display: flex; align-items: center; gap: 10px; padding: 14px 20px; border: 2px solid #f0f0f0; border-radius: 14px; cursor: pointer; min-width: 110px; }
+.referral-option:has(input:checked) { background: #fff6ef; border-color: var(--primary-orange); }
+.referral-option:focus-within { outline: 2px solid var(--dark-gray); outline-offset: 3px; }
+.referral-option input { width: 18px; height: 18px; accent-color: var(--primary-orange); }
+.referral-form-card .form-submit { margin-top: 0; }
+.referral-form-card .form-submit .btn-primary { max-width: none; padding: 16px 20px; font-size: 1.05rem; }
+.referral-form-card button:disabled { opacity: .65; cursor: wait; }
+.referral-note { font-size: .88rem; color: var(--text-light); line-height: 1.6; margin: 14px 0 0; }
+.referral-status { margin-top: 16px; color: #9d2c12; line-height: 1.6; }
+.referral-status:empty { display: none; }
+.referral-how { padding: 30px; background: var(--dark-gray); color: white; border-radius: 24px; }
+.referral-how h2 { color: white; font-size: 1.6rem; margin-bottom: 24px; }
+.referral-steps { list-style: none; padding: 0; margin: 0; counter-reset: referral-step; }
+.referral-steps li { position: relative; padding-left: 50px; margin-bottom: 24px; counter-increment: referral-step; }
+.referral-steps li:last-child { margin-bottom: 0; }
+.referral-steps li::before { content: counter(referral-step); position: absolute; top: 0; left: 0; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--primary-orange); color: white; font-weight: 700; }
+.referral-steps h3 { color: white; font-size: 1.05rem; margin-bottom: 6px; }
+.referral-steps p { color: rgba(255,255,255,.8); font-size: .94rem; line-height: 1.6; margin: 0; }
+.referral-terms { border-top: 1px solid #e6ded7; margin-top: 28px; padding-top: 24px; }
+.referral-terms h2 { font-size: 1.2rem; margin-bottom: 12px; }
+.referral-terms ul { padding-left: 20px; color: var(--text-light); font-size: .94rem; line-height: 1.7; }
+.referral-terms li + li { margin-top: 8px; }
+.referral-success { padding: 24px 0; }
+.referral-success i { color: var(--primary-orange); font-size: 2.5rem; margin-bottom: 18px; }
+.referral-success p { color: var(--text-light); line-height: 1.7; margin-bottom: 18px; }
+.referral-page a:focus-visible, .referral-page button:focus-visible { outline: 3px solid #1e4d62; outline-offset: 4px; }
+@media (max-width: 900px) {
+    .referral-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+    .referral-intro { padding-top: 28px; }
+    .referral-benefits { gap: 12px; }
+    .referral-benefit { padding: 20px 16px; border-radius: 18px; }
+    .referral-benefit-label { font-size: .73rem; }
+    .referral-benefit h2 { font-size: 1.05rem; }
+    .referral-benefit p:last-child { font-size: .88rem; }
+    .referral-form-card { padding: 26px 20px; border-radius: 20px; }
+    .referral-form-card h2 { font-size: 1.6rem; }
+    .referral-form-card .form-row { grid-template-columns: 1fr; gap: 0; }
+    .referral-how { padding: 24px 20px; }
+    .referral-page .referral-section { padding-top: 24px; }
+}
