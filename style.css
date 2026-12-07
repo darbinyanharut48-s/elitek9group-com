@@ -4399,6 +4399,81 @@ a[href^="tel:"] {
     }
 }
 
+/* --- Trust bar under inner page headers --- */
+.page-header.page-header-flush {
+    margin-bottom: 0 !important;
+}
+
+.page-header-flush + .trust-bar {
+    border-top: 0;
+    border-bottom: 1px solid #eee;
+}
+
+.page-header-flush + .trust-bar + .container.section-padding {
+    padding-top: 40px;
+}
+
+/* Slim version: keeps the consultation form close to the top. */
+.trust-bar.trust-bar-compact {
+    padding: 18px 0 14px;
+}
+
+.trust-bar-compact .trust-bar-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 34px;
+}
+
+.trust-bar-compact .trust-bar-list li {
+    flex-direction: row;
+    gap: 9px;
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+.trust-bar-compact .trust-bar-list i {
+    width: 22px;
+    flex-shrink: 0;
+    font-size: 1.15rem;
+    text-align: center;
+}
+
+.trust-bar-compact .trust-bar-languages {
+    margin-top: 14px;
+    padding-top: 12px;
+    font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+    .trust-bar.trust-bar-compact {
+        padding: 14px 0 10px;
+    }
+
+    .trust-bar-compact .trust-bar-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .trust-bar-compact .trust-bar-list li {
+        gap: 7px;
+        font-size: 0.8rem;
+        line-height: 1.3;
+    }
+
+    .trust-bar-compact .trust-bar-list i {
+        width: 18px;
+        font-size: 0.95rem;
+    }
+
+    .trust-bar-compact .trust-bar-languages {
+        margin-top: 10px;
+        padding-top: 8px;
+        font-size: 0.78rem;
+    }
+}
+
 /* --- Integrated Quote Section --- */
 .quote-section {
     background-color: var(--dark-gray);
@@ -4990,6 +5065,9 @@ a[href^="tel:"] {
     transform: translateY(20px);
     transition: transform 0.3s ease;
     text-align: center;
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
 }
 
 .modal-phone.active .modal-phone-content {
@@ -5127,6 +5205,105 @@ a[href^="tel:"] {
     color: #666;
     max-width: 250px;
     margin: 0 auto;
+}
+
+/* Trust points inside the call popup */
+.modal-trust {
+    display: grid;
+    gap: 8px;
+    margin: 20px 0 0;
+    padding: 18px 0 0;
+    border-top: 1px solid #eee;
+    list-style: none;
+    text-align: left;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--dark-gray);
+}
+
+.modal-trust li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.35;
+}
+
+.modal-trust i {
+    width: 18px;
+    flex-shrink: 0;
+    text-align: center;
+    color: var(--primary-orange);
+}
+
+.modal-trust a {
+    color: var(--primary-orange);
+    text-decoration: underline;
+}
+
+.modal-trust-languages {
+    margin: 12px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid #eee;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    color: #666;
+}
+
+.modal-trust-languages i {
+    margin-right: 5px;
+    color: var(--primary-orange);
+}
+
+/* Tighter popup on short screens so everything fits without scrolling. */
+@media (max-height: 760px) {
+    .modal-phone-content {
+        padding: 18px 22px;
+    }
+
+    .modal-phone-header {
+        margin-bottom: 12px;
+    }
+
+    .modal-phone-header i {
+        margin-bottom: 2px;
+        font-size: 1.6rem;
+    }
+
+    .modal-phone-header h3 {
+        font-size: 1.3rem;
+    }
+
+    .trainer-links {
+        gap: 9px;
+        margin-bottom: 12px;
+    }
+
+    .trainer-call-btn {
+        min-height: 62px;
+        padding-top: 9px;
+        padding-bottom: 9px;
+    }
+
+    .modal-phone-hours {
+        padding-top: 10px;
+    }
+
+    .modal-phone-hours p {
+        margin-bottom: 4px;
+    }
+
+    .modal-trust {
+        gap: 5px;
+        margin-top: 10px;
+        padding-top: 10px;
+        font-size: 0.83rem;
+    }
+
+    .modal-trust-languages {
+        margin-top: 8px;
+        padding-top: 8px;
+        font-size: 0.77rem;
+    }
 }
 
 /* --- Voice AI Button & Chat --- */
