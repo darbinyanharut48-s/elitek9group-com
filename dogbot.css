@@ -1,0 +1,35 @@
+#chat-widget.dogbot-chat { width: 390px; height: min(620px, calc(100dvh - 220px)); max-height: none; color: #2e2e2e; }
+.dogbot-chat #chat-header { flex-shrink: 0; }
+.dogbot-chat #chat { min-height: 70px; overscroll-behavior: contain; }
+.dogbot-chat #chat p { max-width: 94%; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dogbot-chat #chat p.dogbot-message { align-self: flex-start; background: #fff3e0; border: 0; border-left: 3px solid #f9700f; border-radius: 10px; color: #222; }
+.dogbot-chat #chat p.dogbot-user { align-self: flex-end; background: #e9ecef; border: 0; border-radius: 10px; color: #222; }
+.dogbot-chat #chat p strong { display: block; color: #333; font-size: .8rem; margin-bottom: 3px; }
+.dogbot-chat a { color: #a43b00; text-decoration: underline; text-underline-offset: 3px; }
+.dogbot-message-links { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 10px; font-size: .85rem; }
+.dogbot-chat button, .dogbot-chat input, .dogbot-chat select { font: inherit; }
+.dogbot-chat button { cursor: pointer; }
+.dogbot-chat button:disabled { opacity: .6; cursor: default; }
+.dogbot-chat :focus-visible { outline: 2px solid #a43b00; outline-offset: 3px; }
+.dogbot-suggestions { display: flex; flex-wrap: wrap; gap: 6px; }
+.dogbot-suggestions button { background: white; color: #8c3500; border: 1px solid #f5c7a5; border-radius: 18px; padding: 7px 10px; font-size: .8rem; }
+.dogbot-compose { border-top: 1px solid #eee; padding: 12px; flex-shrink: 0; background: #fff; }
+.dogbot-compose label.dogbot-input-label { display: block; font-size: .8rem; font-weight: 600; margin-bottom: 6px; }
+.dogbot-input-row { display: flex; gap: 8px; }
+#dogbot-input { min-width: 0; width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; color: #222; background: white; }
+.dogbot-send { border: 0; padding: 8px 14px; border-radius: 8px; background: #f9700f; color: #fff; font-weight: 600; }
+.dogbot-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; font-size: .8rem; }
+.dogbot-mic { border: 1px solid #ddd; background: #f8f9fa; border-radius: 8px; padding: 7px 10px; color: #333; }
+.dogbot-mic[aria-pressed="true"] { background: #fff0e5; border-color: #f9700f; color: #a43b00; }
+.dogbot-tools select { min-width: 0; max-width: 110px; border: 1px solid #ddd; border-radius: 6px; padding: 5px; background: white; color: #333; }
+.dogbot-sound { display: inline-flex; align-items: center; gap: 4px; }
+.dogbot-status { min-height: 18px; font-size: .78rem; color: #666; margin: 6px 0 0; }
+.dogbot-privacy { margin: 7px 0 0; color: #666; font-size: .68rem; line-height: 1.4; }
+.dogbot-contact { padding: 0 12px 10px; font-size: .8rem; text-align: center; background: #fff; }
+@media (max-width: 480px) {
+    #chat-widget.dogbot-chat { width: calc(100% - 24px); max-width: none; left: 12px; right: 12px; bottom: 12px; height: min(650px, calc(100dvh - 24px)); margin: 0; border-radius: 16px; }
+    .dogbot-chat #close-chat-btn { font-size: 1.8rem; padding: 4px 10px; }
+}
+@media (min-width: 481px) and (max-height: 640px) {
+    #chat-widget.dogbot-chat { bottom: 12px; height: calc(100dvh - 24px); }
+}
